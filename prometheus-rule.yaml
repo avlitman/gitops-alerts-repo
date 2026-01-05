@@ -1,0 +1,17 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: gitops-synced-alert
+  namespace: default
+spec:
+  groups:
+  - name: gitops-test-group
+    rules:
+    - alert: GitOpsSyncedAlert
+      expr: vector(1)
+      for: 1m
+      labels:
+        severity: warning
+      annotations:
+        summary: "Alert synced by GitOps"
+        description: "This alert is managed by ArgoCD"
